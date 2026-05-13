@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recreational Aquascapes — Architecting the Elements</title>
+<meta name="description" content="Bespoke aquatic habitats and immersive micro-climates for the world's most visionary estates. High-end landscape architecture meets ecological engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   RESET & FOUNDATIONS
+   ═══════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --obsidian: #0a0a0a;
+  --slate: #1a1d21;
+  --slate-mid: #2a2d32;
+  --slate-light: #3a3d42;
+  --silver: #8a8d92;
+  --pearl: #c8c9cb;
+  --white: #f0f0f0;
+  --pure-white: #ffffff;
+  --accent-teal: #3a8f8f;
+  --accent-warm: #b8956a;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Georgia', serif;
+  --tracking-wide: 0.25em;
+  --tracking-mega: 0.4em;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-serif);
+  background: var(--obsidian);
+  color: var(--pearl);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent-teal);
+  color: var(--pure-white);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ═══════════════════════════════════════════
+   CUSTOM SCROLLBAR
+   ═══════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--obsidian); }
+::-webkit-scrollbar-thumb { background: var(--slate-light); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--silver); }
+
+/* ═══════════════════════════════════════════
+   LOADING SCREEN
+   ═══════════════════════════════════════════ */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: var(--obsidian);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#loader .loader-logo {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-mega);
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-bottom: 2rem;
+}
+
+#loader .loader-bar {
+  width: 120px;
+  height: 1px;
+  background: var(--slate-mid);
+  position: relative;
+  overflow: hidden;
+}
+
+#loader .loader-bar::after {
+  content: '';
+  position: absolute;
+  left: -40px;
+  width: 40px;
+  height: 1px;
+  background: var(--pearl);
+  animation: loaderSlide 1.2s ease-in-out infinite;
+}
+
+@keyframes loaderSlide {
+  0% { left: -40px; }
+  100% { left: 120px; }
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.5rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.5s ease, padding 0.5s ease, backdrop-filter 0.5s ease;
+}
+
+nav.scrolled {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 1rem 3rem;
+}
+
+.nav-brand {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: 0.65rem;
+  letter-spacing: var(--tracking-mega);
+  text-transform: uppercase;
+  color: var(--pure-white);
+  white-space: nowrap;
+}
+
+.nav-brand span {
+  display: block;
+  font-size: 0.5rem;
+  letter-spacing: var(--tracking-wide);
+  color: var(--silver);
+  margin-top: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.65rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--silver);
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--pure-white);
+  transition: width 0.4s ease;
+}
+
+.nav-links a:hover { color: var(--pure-white); }
+.nav-links a:hover::after { width: 100%; }
+
+/* Mobile nav toggle */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--pure-white);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+.nav-toggle.active span:nth-child(2) { opacity: 0; }
+.nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+
+/* ═══════════════════════════════════════════
+   HERO SECTION
+   ═══════════════════════════════════════════ */
+#hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-image-wrap {
+  position: absolute;
+  inset: -10%;
+  z-index: 1;
+}
+
+.hero-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: kenBurns 25s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurns {
+  0% { transform: scale(1.0) translate(0, 0); }
+  100% { transform: scale(1.12) translate(-2%, -1%); }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0.15) 40%, rgba(10,10,10,0.5) 75%, rgba(10,10,10,0.95) 100%),
+    linear-gradient(90deg, rgba(10,10,10,0.3) 0%, transparent 50%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 900px;
+  padding: 0 2rem;
+}
+
+.hero-rule {
+  width: 60px;
+  height: 1px;
+  background: var(--accent-warm);
+  margin: 0 auto 2rem;
+  opacity: 0;
+  animation: fadeInUp 1s ease 0.3s forwards;
+}
+
+.hero-headline {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.1;
+  color: var(--pure-white);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeInUp 1s ease 0.5s forwards;
+}
+
+.hero-sub {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(0.75rem, 1.3vw, 0.9rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pearl);
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeInUp 1s ease 0.8s forwards;
+}
+
+.hero-intro {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.8;
+  color: var(--pearl);
+  max-width: 700px;
+  margin: 0 auto 3rem;
+  opacity: 0;
+  animation: fadeInUp 1s ease 1.1s forwards;
+}
+
+.hero-cta {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.65rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--pure-white);
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 1rem 3rem;
+  transition: all 0.5s ease;
+  opacity: 0;
+  animation: fadeInUp 1s ease 1.4s forwards;
+}
+
+.hero-cta:hover {
+  background: var(--pure-white);
+  color: var(--obsidian);
+  border-color: var(--pure-white);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  opacity: 0;
+  animation: fadeInUp 1s ease 1.8s forwards;
+}
+
+.scroll-indicator span {
+  font-family: var(--font-sans);
+  font-size: 0.55rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.scroll-indicator .scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(180deg, var(--silver), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  50% { opacity: 0.3; transform: scaleY(0.6); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION COMMONS
+   ═══════════════════════════════════════════ */
+section {
+  position: relative;
+}
+
+.section-pad {
+  padding: 8rem 3rem;
+}
+
+.section-label {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.6rem;
+  letter-spacing: var(--tracking-mega);
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.15;
+  color: var(--pure-white);
+  margin-bottom: 1.5rem;
+}
+
+.section-rule {
+  width: 50px;
+  height: 1px;
+  background: var(--accent-warm);
+  margin-bottom: 2rem;
+}
+
+.section-body {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 1.1rem;
+  line-height: 1.9;
+  color: var(--pearl);
+  max-width: 680px;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════
+   PORTFOLIO — THE HABITATS
+   ═══════════════════════════════════════════ */
+#portfolio {
+  background: var(--obsidian);
+}
+
+.portfolio-header {
+  text-align: center;
+  padding: 8rem 3rem 4rem;
+}
+
+/* Individual habitat sections */
+.habitat {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 80vh;
+  overflow: hidden;
+}
+
+.habitat:nth-child(even) .habitat-image { order: 2; }
+.habitat:nth-child(even) .habitat-text { order: 1; }
+
+.habitat-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.habitat-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s ease;
+}
+
+.habitat:hover .habitat-image img {
+  transform: scale(1.05);
+}
+
+.habitat-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(10,10,10,0.2), rgba(10,10,10,0.05));
+  pointer-events: none;
+}
+
+.habitat-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 6rem;
+  background: var(--slate);
+}
+
+.habitat:nth-child(even) .habitat-text {
+  background: var(--obsidian);
+}
+
+.habitat-number {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: 0.6rem;
+  letter-spacing: var(--tracking-mega);
+  color: var(--accent-warm);
+  margin-bottom: 1.5rem;
+}
+
+.habitat-name {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  color: var(--pure-white);
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.habitat-desc {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--pearl);
+  margin-bottom: 2rem;
+}
+
+.habitat-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.habitat-features span {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--silver);
+  border: 1px solid var(--slate-light);
+  padding: 0.4rem 0.9rem;
+}
+
+/* ═══════════════════════════════════════════
+   GALLERY — IMMERSIVE LIGHTBOX
+   ═══════════════════════════════════════════ */
+#gallery {
+  background: var(--slate);
+  padding: 8rem 0;
+}
+
+.gallery-header {
+  text-align: center;
+  padding: 0 3rem 4rem;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 16/10;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease, filter 0.8s ease;
+  filter: brightness(0.8);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+  filter: brightness(1);
+}
+
+.gallery-item .gallery-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem 1.5rem 1.5rem;
+  background: linear-gradient(transparent, rgba(10,10,10,0.85));
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.6rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--pearl);
+  transform: translateY(100%);
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover .gallery-caption {
+  transform: translateY(0);
+}
+
+/* Span first item across 2 columns */
+.gallery-item:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(10,10,10,0.97);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+  cursor: pointer;
+}
+
+.lightbox.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border: 1px solid var(--slate-mid);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: 0.65rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--silver);
+  cursor: pointer;
+  transition: color 0.3s ease;
+  background: none;
+  border: none;
+}
+
+.lightbox-close:hover { color: var(--pure-white); }
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  color: var(--silver);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 1rem;
+  transition: color 0.3s;
+  font-family: var(--font-sans);
+  font-weight: 200;
+}
+
+.lightbox-nav:hover { color: var(--pure-white); }
+.lightbox-prev { left: 1.5rem; }
+.lightbox-next { right: 1.5rem; }
+
+/* ═══════════════════════════════════════════
+   THE PROCESS
+   ═══════════════════════════════════════════ */
+#process {
+  background: var(--obsidian);
+}
+
+.process-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: 80vh;
+}
+
+.process-visual {
+  position: relative;
+  overflow: hidden;
+}
+
+.process-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.process-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 6rem;
+}
+
+.process-steps {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.process-step {
+  border-top: 1px solid var(--slate-mid);
+  padding-top: 1.5rem;
+}
+
+.process-step-num {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: 2rem;
+  color: var(--slate-light);
+  margin-bottom: 0.75rem;
+}
+
+.process-step-title {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--pure-white);
+  margin-bottom: 0.75rem;
+}
+
+.process-step-desc {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--silver);
+}
+
+/* ═══════════════════════════════════════════
+   PROTOTYPING — VANGUARD
+   ═══════════════════════════════════════════ */
+#prototyping {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.proto-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.proto-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.3);
+}
+
+.proto-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(135deg, rgba(10,10,10,0.85), rgba(10,10,10,0.5));
+}
+
+.proto-content {
+  position: relative;
+  z-index: 3;
+  max-width: 800px;
+  padding: 6rem;
+}
+
+.proto-content .section-body {
+  margin-bottom: 2rem;
+}
+
+.proto-benefit {
+  border-left: 2px solid var(--accent-warm);
+  padding-left: 2rem;
+  margin-top: 2.5rem;
+}
+
+.proto-benefit-label {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.6rem;
+  letter-spacing: var(--tracking-mega);
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  margin-bottom: 1rem;
+}
+
+/* ═══════════════════════════════════════════
+   ABOUT THE FIRM
+   ═══════════════════════════════════════════ */
+#about {
+  background: var(--slate);
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 70vh;
+}
+
+.about-visual {
+  position: relative;
+  overflow: hidden;
+}
+
+.about-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 6rem;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--slate-light);
+}
+
+.stat-num {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 2.5rem;
+  color: var(--pure-white);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.6rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+/* ═══════════════════════════════════════════
+   COMMISSION INQUIRY (CONTACT)
+   ═══════════════════════════════════════════ */
+#contact {
+  background: var(--obsidian);
+  padding: 8rem 3rem;
+}
+
+.contact-layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 6rem;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-form-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-group {
+  margin-bottom: 2rem;
+}
+
+.form-group label {
+  display: block;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.6rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-bottom: 0.75rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--slate-light);
+  padding: 0.75rem 0;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 1.05rem;
+  color: var(--pure-white);
+  outline: none;
+  transition: border-color 0.3s ease;
+  border-radius: 0;
+  -webkit-appearance: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-bottom-color: var(--accent-warm);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--slate-light);
+  font-style: italic;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-group select option {
+  background: var(--slate);
+  color: var(--pearl);
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.checkbox-custom {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--slate-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.checkbox-group input {
+  display: none;
+}
+
+.checkbox-group input:checked + .checkbox-custom {
+  background: var(--accent-warm);
+  border-color: var(--accent-warm);
+}
+
+.checkbox-group input:checked + .checkbox-custom::after {
+  content: '✓';
+  color: var(--obsidian);
+  font-size: 0.7rem;
+}
+
+.checkbox-label {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--pearl);
+}
+
+.form-submit {
+  display: inline-block;
+  background: transparent;
+  color: var(--pure-white);
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 1.1rem 3.5rem;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.65rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.5s ease;
+  margin-top: 1rem;
+}
+
+.form-submit:hover {
+  background: var(--pure-white);
+  color: var(--obsidian);
+  border-color: var(--pure-white);
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+footer {
+  background: var(--obsidian);
+  border-top: 1px solid var(--slate-mid);
+  padding: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-brand {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: 0.55rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.footer-right {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  color: var(--slate-light);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE — TABLET (≤1024px)
+   ═══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .habitat { grid-template-columns: 1fr; }
+  .habitat:nth-child(even) .habitat-image { order: 1; }
+  .habitat:nth-child(even) .habitat-text { order: 2; }
+  .habitat-image { min-height: 50vh; }
+  .habitat-text { padding: 3rem; }
+
+  .process-layout { grid-template-columns: 1fr; }
+  .process-visual { min-height: 50vh; }
+  .process-content { padding: 3rem; }
+  .process-steps { grid-template-columns: 1fr 1fr; }
+
+  .about-layout { grid-template-columns: 1fr; }
+  .about-visual { min-height: 50vh; order: 2; }
+  .about-content { padding: 3rem; order: 1; }
+
+  .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+  .gallery-item:first-child { grid-column: span 1; grid-row: span 1; }
+
+  .proto-content { padding: 3rem; }
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE — MOBILE (≤768px)
+   ═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+
+  /* ── Navigation ── */
+  nav { padding: 1rem 1.25rem; }
+  nav.scrolled { padding: 0.75rem 1.25rem; }
+
+  .nav-brand { font-size: 0.55rem; }
+  .nav-brand span { font-size: 0.42rem; }
+
+  .nav-toggle {
+    display: flex;
+    padding: 10px; /* larger touch target */
+    margin: -10px;
+  }
+
+  .nav-links {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,10,10,0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    transform: translateX(100%);
+    transition: transform 0.5s ease;
+  }
+
+  .nav-links.open { transform: translateX(0); }
+
+  .nav-links li { width: 100%; text-align: center; }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    display: block;
+    padding: 0.75rem 0; /* 44px+ touch target */
+    letter-spacing: 0.3em;
+  }
+
+  /* ── Hero — mobile viewport fix ── */
+  #hero {
+    height: 100svh; /* uses small viewport height to avoid address bar issues */
+    min-height: 580px;
+  }
+
+  .hero-image-wrap { inset: -5%; } /* reduce Ken Burns overflow on mobile */
+
+  @keyframes kenBurns {
+    0% { transform: scale(1.0); }
+    100% { transform: scale(1.06); } /* subtler on mobile for performance */
+  }
+
+  .hero-headline {
+    font-size: clamp(2rem, 9vw, 3rem);
+    margin-bottom: 1rem;
+  }
+
+  .hero-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 1.5rem;
+    padding: 0 0.5rem;
+  }
+
+  .hero-intro {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    padding: 0 0.25rem;
+  }
+
+  .hero-cta {
+    padding: 0.9rem 2.5rem;
+    font-size: 0.6rem;
+    /* ensure 44px min touch height */
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .scroll-indicator { bottom: 1.5rem; }
+
+  /* ── Section commons ── */
+  .section-pad { padding: 4rem 1.25rem; }
+  .section-title { font-size: clamp(1.8rem, 7vw, 2.5rem); }
+  .section-body { font-size: 1rem; line-height: 1.8; }
+  .section-label { font-size: 0.55rem; }
+
+  /* ── Portfolio / Habitats ── */
+  .portfolio-header { padding: 5rem 1.25rem 2.5rem; }
+
+  .habitat { min-height: auto; }
+  .habitat-image { min-height: 45vh; }
+  .habitat-text { padding: 2.5rem 1.25rem; }
+  .habitat-name { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+  .habitat-desc { font-size: 1rem; line-height: 1.8; }
+
+  .habitat-features { gap: 0.5rem; }
+  .habitat-features span {
+    font-size: 0.55rem;
+    padding: 0.35rem 0.7rem;
+  }
+
+  /* ── Gallery — touch-friendly ── */
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+
+  .gallery-item:first-child { grid-column: span 2; }
+  .gallery-item { aspect-ratio: 16/11; }
+
+  /* Show captions always on mobile (no hover) */
+  .gallery-item .gallery-caption {
+    transform: translateY(0);
+    font-size: 0.5rem;
+    padding: 1.5rem 1rem 0.75rem;
+  }
+
+  .gallery-header { padding: 0 1.25rem 2.5rem; }
+
+  /* ── Lightbox — mobile touch ── */
+  .lightbox img {
+    max-width: 96vw;
+    max-height: 80vh;
+  }
+
+  .lightbox-close {
+    top: 1rem;
+    right: 1rem;
+    font-size: 0.75rem;
+    padding: 12px; /* larger touch target */
+  }
+
+  .lightbox-nav {
+    font-size: 2.5rem;
+    padding: 1.5rem 0.75rem;
+  }
+
+  .lightbox-prev { left: 0; }
+  .lightbox-next { right: 0; }
+
+  /* ── Process ── */
+  .process-visual { min-height: 40vh; }
+  .process-content { padding: 2.5rem 1.25rem; }
+
+  .process-steps {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .process-step-num { font-size: 1.5rem; }
+  .process-step-title { font-size: 0.65rem; }
+  .process-step-desc { font-size: 0.9rem; }
+
+  /* ── Prototyping ── */
+  #prototyping { min-height: 70vh; }
+  .proto-content {
+    padding: 3rem 1.25rem;
+    max-width: 100%;
+  }
+
+  .proto-benefit { padding-left: 1.25rem; }
+
+  /* ── About ── */
+  .about-content { padding: 2.5rem 1.25rem; }
+  .about-visual { min-height: 40vh; }
+
+  .about-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    text-align: center;
+  }
+
+  .stat-num { font-size: 1.6rem; }
+  .stat-label { font-size: 0.5rem; letter-spacing: 0.12em; }
+
+  /* ── Contact / Form ── */
+  #contact { padding: 5rem 1.25rem; }
+  .contact-layout { gap: 2.5rem; }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    font-size: 16px; /* prevents iOS zoom on focus */
+    padding: 0.85rem 0;
+  }
+
+  .form-submit {
+    width: 100%;
+    text-align: center;
+    padding: 1rem;
+    min-height: 48px;
+  }
+
+  .checkbox-group {
+    padding: 0.5rem 0;
+    min-height: 44px;
+  }
+
+  .checkbox-custom { width: 22px; height: 22px; }
+  .checkbox-label { font-size: 0.9rem; }
+
+  /* ── Footer ── */
+  footer {
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+    padding: 2rem 1.25rem;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE — SMALL MOBILE (≤480px)
+   ═══════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .hero-headline { font-size: clamp(1.8rem, 10vw, 2.5rem); }
+  .hero-sub { font-size: 0.58rem; }
+
+  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 2px; }
+  .gallery-item:first-child { grid-column: span 2; }
+  .gallery-item .gallery-caption { font-size: 0.45rem; }
+
+  .habitat-text { padding: 2rem 1rem; }
+  .process-content { padding: 2rem 1rem; }
+  .about-content { padding: 2rem 1rem; }
+  .proto-content { padding: 2.5rem 1rem; }
+  #contact { padding: 4rem 1rem; }
+
+  .about-stats { grid-template-columns: 1fr 1fr 1fr; }
+
+  .nav-links a { font-size: 0.75rem; letter-spacing: 0.25em; }
+}
+
+/* ═══════════════════════════════════════════
+   SAFE AREAS (notched phones)
+   ═══════════════════════════════════════════ */
+@supports (padding: env(safe-area-inset-bottom)) {
+  nav {
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  footer {
+    padding-bottom: max(2rem, env(safe-area-inset-bottom));
+  }
+
+  #hero { padding-top: env(safe-area-inset-top); }
+}
+
+/* ═══════════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .hero-image-wrap img { animation: none; }
+  .scroll-indicator .scroll-line { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+  #loader .loader-bar::after { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ LOADER ═══════ -->
+<div id="loader">
+  <div class="loader-logo">Recreational Aquascapes</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- ═══════ NAVIGATION ═══════ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-brand">
+    Recreational Aquascapes
+    <span>Architecting the Elements</span>
+  </a>
+  <div class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#portfolio">Habitats</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#prototyping">Prototyping</a></li>
+    <li><a href="#about">The Firm</a></li>
+    <li><a href="#contact">Commission</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section id="hero">
+  <div class="hero-image-wrap">
+    <img src="images/hero-waterfall-night.jpg" alt="Multi-tiered natural rock waterfall pool illuminated at night" loading="eager">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-rule"></div>
+    <h1 class="hero-headline">Redefining the<br>Water's Edge</h1>
+    <p class="hero-sub">Bespoke aquatic habitats &amp; immersive micro-climates for the world's most visionary estates</p>
+    <p class="hero-intro">Recreational Aquascapes bridges the gap between high-end landscape architecture and ecological engineering. We do not build pools — we commission living, breathing ecosystems tailored to your exact aesthetic and environmental desires.</p>
+    <a href="#contact" class="hero-cta">Begin Your Commission</a>
+  </div>
+  <div class="scroll-indicator">
+    <span>Explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════ PORTFOLIO: THE HABITATS ═══════ -->
+<section id="portfolio">
+  <div class="portfolio-header reveal">
+    <p class="section-label">The Habitats</p>
+    <h2 class="section-title">Three Disciplines.<br>Infinite Possibilities.</h2>
+    <div class="section-rule" style="margin: 1.5rem auto 0;"></div>
+  </div>
+
+  <!-- Habitat 1: Oceanic Integration -->
+  <div class="habitat">
+    <div class="habitat-image reveal">
+      <img src="images/oceanic-aquarium-wall.jpg" alt="Swimming pool seamlessly integrated with a living saltwater aquarium through structural acrylic panels" loading="lazy">
+    </div>
+    <div class="habitat-text reveal">
+      <p class="habitat-number">01</p>
+      <h3 class="habitat-name">The Oceanic<br>Integration</h3>
+      <p class="habitat-desc">Seamlessly blending terrestrial living with marine life. Featuring structural acrylic mega-panels that integrate your primary swimming environment with a fully sustained, living saltwater ecosystem. Where the boundary between your world and the ocean ceases to exist.</p>
+      <div class="habitat-features">
+        <span>Acrylic Engineering</span>
+        <span>Marine Ecosystems</span>
+        <span>Coral Integration</span>
+        <span>Living Reef Walls</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Habitat 2: Thermal Caldera -->
+  <div class="habitat">
+    <div class="habitat-image reveal">
+      <img src="images/thermal-volcanic-waterfall.jpg" alt="Volcanic rock waterfall cascading into a geothermally inspired pool with tropical botanical integration" loading="lazy">
+    </div>
+    <div class="habitat-text reveal">
+      <p class="habitat-number">02</p>
+      <h3 class="habitat-name">The Thermal<br>Caldera</h3>
+      <p class="habitat-desc">Multi-tiered, geothermally inspired infinity pools constructed using imported basalt and natural stone, featuring dynamic water flow engineering and authentic, climate-controlled botanical integration. Every cascade is calibrated for both visual drama and acoustic serenity.</p>
+      <div class="habitat-features">
+        <span>Basalt Stonework</span>
+        <span>Infinity Engineering</span>
+        <span>Dynamic Flow</span>
+        <span>Botanical Climate</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Habitat 3: Atrium Sanctuary -->
+  <div class="habitat">
+    <div class="habitat-image reveal">
+      <img src="images/sanctuary-japanese-onsen.jpg" alt="Authentic Japanese Onsen with wooden bridge, natural stone, and steam rising through traditional architecture" loading="lazy">
+    </div>
+    <div class="habitat-text reveal">
+      <p class="habitat-number">03</p>
+      <h3 class="habitat-name">The Atrium<br>Sanctuary</h3>
+      <p class="habitat-desc">Indoor hydrotherapy environments engineered for absolute tranquility. From authentic Japanese Onsen styling with mineral-rich waters to arid Desert Oasis designs, each sanctuary is complete with custom moisture-control systems to protect your home's structural integrity.</p>
+      <div class="habitat-features">
+        <span>Onsen Hydrotherapy</span>
+        <span>Moisture Control</span>
+        <span>Desert &amp; Alpine</span>
+        <span>Structural Integration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ GALLERY ═══════ -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <p class="section-label">Environments</p>
+    <h2 class="section-title">A Portfolio of Living Worlds</h2>
+    <div class="section-rule" style="margin: 1.5rem auto 0;"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item" data-index="0">
+      <img src="images/atrium-tropical-glass.jpg" alt="Indoor tropical atrium with glass ceiling, palm trees, waterfalls, and natural rock pool" loading="lazy">
+      <div class="gallery-caption">Tropical Atrium — Glass Conservatory</div>
+    </div>
+    <div class="gallery-item" data-index="1">
+      <img src="images/sanctuary-desert-oasis.jpg" alt="Desert oasis pool surrounded by cacti, sandstone, and natural waterfalls in warm ambient lighting" loading="lazy">
+      <div class="gallery-caption">Desert Oasis — Arid Sanctuary</div>
+    </div>
+    <div class="gallery-item" data-index="2">
+      <img src="images/sanctuary-mountain-lodge.jpg" alt="Mountain lodge pool with timber frame, waterfall, and panoramic alpine views" loading="lazy">
+      <div class="gallery-caption">Alpine Lodge — Glacial Springs</div>
+    </div>
+    <div class="gallery-item" data-index="3">
+      <img src="images/thermal-tropical-night.jpg" alt="Tropical pool illuminated at night with tiki torches and lush palm gardens" loading="lazy">
+      <div class="gallery-caption">Tropical Caldera — Night Illumination</div>
+    </div>
+    <div class="gallery-item" data-index="4">
+      <img src="images/sanctuary-library-spa.jpg" alt="Luxury library study with integrated hot tub, wood paneling, and botanical elements" loading="lazy">
+      <div class="gallery-caption">The Study — Residential Integration</div>
+    </div>
+    <div class="gallery-item" data-index="5">
+      <img src="images/atrium-dome-pool.jpg" alt="Circular pool beneath a glass dome with central botanical island and natural stone" loading="lazy">
+      <div class="gallery-caption">Botanical Dome — Central Atrium</div>
+    </div>
+    <div class="gallery-item" data-index="6">
+      <img src="images/hero-waterfall-night.jpg" alt="Multi-tiered rock waterfall pool with dramatic blue and purple lighting" loading="lazy">
+      <div class="gallery-caption">Volcanic Cascade — Nightscape</div>
+    </div>
+    <div class="gallery-item" data-index="7">
+      <img src="images/aurora-winter-spa.jpg" alt="Winter hot tub installation with outdoor projection screen displaying the aurora borealis" loading="lazy">
+      <div class="gallery-caption">Aurora Spa — Winter Immersion</div>
+    </div>
+    <div class="gallery-item" data-index="8">
+      <img src="images/sanctuary-roman-grotto.jpg" alt="Roman-inspired courtyard pool with stone arches, frescoes, grotto waterfall, and glass atrium ceiling" loading="lazy">
+      <div class="gallery-caption">Roman Grotto — Classical Sanctuary</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ LIGHTBOX ═══════ -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close">Close ✕</button>
+  <button class="lightbox-nav lightbox-prev" aria-label="Previous image">&#8249;</button>
+  <img src="" alt="Gallery full view" id="lightboxImg">
+  <button class="lightbox-nav lightbox-next" aria-label="Next image">&#8250;</button>
+</div>
+
+<!-- ═══════ THE PROCESS ═══════ -->
+<section id="process">
+  <div class="process-layout">
+    <div class="process-visual reveal">
+      <img src="images/atrium-dome-pool.jpg" alt="Precision-engineered botanical dome pool showcasing the intersection of architecture and ecology" loading="lazy">
+    </div>
+    <div class="process-content reveal">
+      <p class="section-label">Engineering &amp; Botany</p>
+      <h2 class="section-title">Where Precision<br>Meets Nature</h2>
+      <div class="section-rule"></div>
+      <p class="section-body">A Recreational Aquascape is a feat of complex engineering. Our team of hydro-dynamic specialists, botanists, and master stonemasons work in concert to ensure that water quality, acoustic flow, and plant health remain pristine year-round. Every pump, filter, and heating element is acoustically dampened and visually hidden, ensuring the illusion of a naturally occurring oasis.</p>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="process-step-num">01</div>
+          <div class="process-step-title">Hydrodynamic Design</div>
+          <div class="process-step-desc">Flow patterns, filtration architecture, and acoustic dampening engineered from first principles.</div>
+        </div>
+        <div class="process-step">
+          <div class="process-step-num">02</div>
+          <div class="process-step-title">Botanical Curation</div>
+          <div class="process-step-desc">Climate-matched species selected for longevity, aesthetic succession, and minimal intervention.</div>
+        </div>
+        <div class="process-step">
+          <div class="process-step-num">03</div>
+          <div class="process-step-title">Structural Masonry</div>
+          <div class="process-step-desc">Imported natural stone, hand-placed by master craftsmen to achieve geological authenticity.</div>
+        </div>
+        <div class="process-step">
+          <div class="process-step-num">04</div>
+          <div class="process-step-title">Systems Integration</div>
+          <div class="process-step-desc">Heating, lighting, and water treatment unified into a single invisible infrastructure layer.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TRUE-SCALE PROTOTYPING ═══════ -->
+<section id="prototyping">
+  <div class="proto-bg">
+    <img src="images/thermal-tropical-night.jpg" alt="Dramatic nighttime aquatic environment" loading="lazy">
+  </div>
+  <div class="proto-overlay"></div>
+  <div class="proto-content reveal">
+    <p class="section-label">Service Tier</p>
+    <h2 class="section-title">The Vanguard<br>Prototyping Initiative</h2>
+    <div class="section-rule"></div>
+    <p class="section-body">For unprecedented designs and uncompromising visionaries, architectural renderings are merely a starting point. Recreational Aquascapes offers True-Scale Prototyping: the complete, 1:1 scale construction of your custom aquatic environment at a secure, remote testing facility.</p>
+    <div class="proto-benefit">
+      <p class="proto-benefit-label">The Client Advantage</p>
+      <p class="section-body">This allows our engineers to physically test hydro-dynamics, observe material interaction under stress, and refine the acoustic properties of waterfalls before breaking ground on your estate. It provides the client with the rare opportunity to physically experience and adjust their habitat before final installation. Once perfection is achieved and approved, the environment is meticulously deconstructed and permanently integrated into your property.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ABOUT THE FIRM ═══════ -->
+<section id="about">
+  <div class="about-layout">
+    <div class="about-content reveal">
+      <p class="section-label">The Firm</p>
+      <h2 class="section-title">Art. Biology.<br>Structural Engineering.</h2>
+      <div class="section-rule"></div>
+      <p class="section-body">Recreational Aquascapes was founded on a singular principle: that the environments we inhabit should be as dynamic and alive as nature itself. Operating at the intersection of art, biology, and structural engineering, we execute a strictly limited number of commissions annually to ensure absolute dedication to our clients' visions.</p>
+      <div class="about-stats">
+        <div>
+          <div class="stat-num">12</div>
+          <div class="stat-label">Commissions Per Year</div>
+        </div>
+        <div>
+          <div class="stat-num">3</div>
+          <div class="stat-label">Core Disciplines</div>
+        </div>
+        <div>
+          <div class="stat-num">1:1</div>
+          <div class="stat-label">True-Scale Prototyping</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <img src="images/sanctuary-mountain-lodge.jpg" alt="Mountain lodge atrium showcasing the intersection of natural environment and architectural precision" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ COMMISSION INQUIRY ═══════ -->
+<section id="contact">
+  <div class="contact-layout">
+    <div class="contact-info reveal">
+      <p class="section-label">Commission Inquiry</p>
+      <h2 class="section-title">Begin a<br>Conversation</h2>
+      <div class="section-rule"></div>
+      <p class="section-body" style="margin-bottom: 2rem;">Recreational Aquascapes is currently accepting preliminary consultations for the upcoming build season. Please provide the details of your estate and your architectural representation.</p>
+      <p class="section-body" style="font-size: 0.95rem; color: var(--silver);">Due to the bespoke nature of each commission, our team will respond within five business days to schedule an initial discovery call.</p>
+    </div>
+    <div class="contact-form-wrap reveal">
+      <form id="commissionForm" onsubmit="return handleSubmit(event)">
+        <div class="form-group">
+          <label for="fname">Name / Representation</label>
+          <input type="text" id="fname" name="name" placeholder="Your name or firm" required>
+        </div>
+        <div class="form-group">
+          <label for="flocation">Project Location</label>
+          <input type="text" id="flocation" name="location" placeholder="City, state, or region">
+        </div>
+        <div class="form-group">
+          <label for="fvision">Scope of Vision</label>
+          <textarea id="fvision" name="vision" placeholder="Briefly describe your ideal environment..." rows="4"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="ftimeline">Desired Timeline</label>
+          <select id="ftimeline" name="timeline">
+            <option value="" disabled selected>Select a timeline</option>
+            <option value="6-12">6 – 12 Months</option>
+            <option value="12-18">12 – 18 Months</option>
+            <option value="18-24">18 – 24 Months</option>
+            <option value="24+">24+ Months</option>
+            <option value="flexible">Flexible</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-group">
+            <input type="checkbox" name="prototyping" value="yes">
+            <div class="checkbox-custom"></div>
+            <span class="checkbox-label">I am interested in True-Scale Prototyping</span>
+          </label>
+        </div>
+        <button type="submit" class="form-submit">Submit Inquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="footer-brand">
+    &copy; 2026 Recreational Aquascapes — Architecting the Elements
+  </div>
+  <div class="footer-right">
+    recreationalaquascapes.com
+  </div>
+</footer>
+
+<!-- ═══════ JAVASCRIPT ═══════ -->
+<script>
+(function() {
+  // ── Loader ──
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      document.getElementById('loader').classList.add('hidden');
+    }, 800);
+  });
+
+  // ── Navbar scroll ──
+  const nav = document.getElementById('navbar');
+  let lastScroll = 0;
+  window.addEventListener('scroll', function() {
+    const y = window.scrollY;
+    if (y > 80) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+    lastScroll = y;
+  }, { passive: true });
+
+  // ── Mobile toggle ──
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function() {
+    toggle.classList.toggle('active');
+    links.classList.toggle('open');
+  });
+
+  links.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      toggle.classList.remove('active');
+      links.classList.remove('open');
+    });
+  });
+
+  // ── Scroll Reveal ──
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+  reveals.forEach(function(el) { revealObserver.observe(el); });
+
+  // ── Gallery Lightbox ──
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const srcs = Array.from(galleryItems).map(function(item) {
+    return item.querySelector('img').src;
+  });
+  let currentIndex = 0;
+
+  galleryItems.forEach(function(item, i) {
+    item.addEventListener('click', function() {
+      currentIndex = i;
+      lightboxImg.src = srcs[currentIndex];
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function(e) {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.querySelector('.lightbox-prev').addEventListener('click', function(e) {
+    e.stopPropagation();
+    currentIndex = (currentIndex - 1 + srcs.length) % srcs.length;
+    lightboxImg.src = srcs[currentIndex];
+  });
+
+  document.querySelector('.lightbox-next').addEventListener('click', function(e) {
+    e.stopPropagation();
+    currentIndex = (currentIndex + 1) % srcs.length;
+    lightboxImg.src = srcs[currentIndex];
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (!lightbox.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') {
+      currentIndex = (currentIndex - 1 + srcs.length) % srcs.length;
+      lightboxImg.src = srcs[currentIndex];
+    }
+    if (e.key === 'ArrowRight') {
+      currentIndex = (currentIndex + 1) % srcs.length;
+      lightboxImg.src = srcs[currentIndex];
+    }
+  });
+
+  // ── Lightbox touch swipe ──
+  var touchStartX = 0;
+  var touchEndX = 0;
+
+  lightbox.addEventListener('touchstart', function(e) {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  lightbox.addEventListener('touchend', function(e) {
+    touchEndX = e.changedTouches[0].screenX;
+    var diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) {
+        // swipe left → next
+        currentIndex = (currentIndex + 1) % srcs.length;
+      } else {
+        // swipe right → prev
+        currentIndex = (currentIndex - 1 + srcs.length) % srcs.length;
+      }
+      lightboxImg.src = srcs[currentIndex];
+    }
+  }, { passive: true });
+
+  // ── Smooth anchor offset ──
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        const offset = 60;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    });
+  });
+})();
+
+// ── Form Handler ──
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = 'Inquiry Received';
+  btn.style.background = 'var(--accent-warm)';
+  btn.style.borderColor = 'var(--accent-warm)';
+  btn.style.color = 'var(--obsidian)';
+  btn.disabled = true;
+  setTimeout(function() {
+    btn.textContent = 'Submit Inquiry';
+    btn.style.background = '';
+    btn.style.borderColor = '';
+    btn.style.color = '';
+    btn.disabled = false;
+    e.target.reset();
+  }, 4000);
+  return false;
+}
+</script>
+</body>
+</html>
